@@ -1,0 +1,14 @@
+{
+  "component": {
+    "com.example.FirehosePublisher": {
+      "author": "me",
+      "version": "1.0.1",
+      "build": { "build_system": "zip" },
+      "publish": {
+        "bucket": "greengrass-components",
+        "region": "us-east-2"
+      }
+    }
+  },
+  "gdk_version": "1.6.2"
+}

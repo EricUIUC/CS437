@@ -1,0 +1,47 @@
+{
+    "RecipeFormatVersion": "2020-01-25",
+    "ComponentName": "com.example.FirehosePublisher",
+    "ComponentVersion": "1.0.1",
+    "ComponentDescription": "Forwards vehicle emission data to Firehose",
+    "ComponentPublisher": "me",
+    "ComponentConfiguration": {
+        "DefaultConfiguration": {
+            "accessControl": {
+                "aws.greengrass.ipc.mqttproxy": {
+                    "com.example.FirehosePublisher:mqttproxy:1": {
+                        "policyDescription": "Subscribe to vehicle data",
+                        "operations": [
+                            "aws.greengrass#SubscribeToIoTCore"
+                        ],
+                        "resources": [
+                            "vehicle/emission/data"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "ComponentDependencies": {
+        "aws.greengrass.TokenExchangeService": {
+            "VersionRequirement": ">=2.0.0",
+            "DependencyType": "HARD"
+        }
+    },
+    "Manifests": [
+        {
+            "Platform": {
+                "os": "linux"
+            },
+            "Lifecycle": {
+                "install": "python3 -m pip install awsiotsdk boto3 --user",
+                "run": "python3 -u {artifacts:decompressedPath}/FirehosePublisher/main.py"
+            },
+            "Artifacts": [
+                {
+                    "URI": "s3://BUCKET_NAME/COMPONENT_NAME/COMPONENT_VERSION/FirehosePublisher.zip",
+                    "Unarchive": "ZIP"
+                }
+            ]
+        }
+    ]
+}
